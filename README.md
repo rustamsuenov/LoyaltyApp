@@ -8,6 +8,19 @@
 
 *English summary is [below](#english).*
 
+![Экран кассира: баланс покупателя и история операций](docs/images/cashier.png)
+
+<details>
+<summary>Ещё скриншоты: аналитика и акции</summary>
+
+![Бонусная аналитика за 30 дней](docs/images/analytics.png)
+
+![Акции с повышенным начислением](docs/images/campaigns.png)
+
+</details>
+
+Данные на скриншотах вымышленные.
+
 ## Возможности
 
 **Для кассира**
