@@ -1,0 +1,32 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: dotnet restore Loyalty.slnx
+      - run: dotnet build Loyalty.slnx -c Release --no-restore
+      - run: dotnet test --project tests/Loyalty.UnitTests/Loyalty.UnitTests.csproj -c Release --no-build
+      - name: Check that EF model matches migrations
+        run: |
+          dotnet tool restore
+          dotnet ef migrations has-pending-model-changes --project src/Loyalty.Data
+      - run: ./Publish-Windows.ps1
+        shell: pwsh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LoyaltyApp-win-x64
+          path: artifacts/win-x64/LoyaltyApp.exe

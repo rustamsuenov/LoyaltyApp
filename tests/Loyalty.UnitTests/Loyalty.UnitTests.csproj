@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <UseMicrosoftTestingPlatformRunner>true</UseMicrosoftTestingPlatformRunner>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Loyalty.Core/Loyalty.Core.csproj" />
+    <ProjectReference Include="../../src/Loyalty.Data/Loyalty.Data.csproj" />
+    <ProjectReference Include="../../src/Loyalty.Services/Loyalty.Services.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="4.0.1" />
+    <Using Include="Xunit" />
+    <Compile Include="../../src/Loyalty.Wpf/ViewModels/MainViewModel.cs" Link="UiUnderTest/MainViewModel.cs" />
+    <Compile Include="../../src/Loyalty.Wpf/ViewModels/BonusDialogViewModel.cs" Link="UiUnderTest/BonusDialogViewModel.cs" />
+    <Compile Include="../../src/Loyalty.Wpf/Services/IUserInteraction.cs" Link="UiUnderTest/IUserInteraction.cs" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+</Project>

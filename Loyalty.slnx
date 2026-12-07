@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Loyalty.Core/Loyalty.Core.csproj" />
+    <Project Path="src/Loyalty.Data/Loyalty.Data.csproj" />
+    <Project Path="src/Loyalty.Services/Loyalty.Services.csproj" />
+    <Project Path="src/Loyalty.Wpf/Loyalty.Wpf.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Loyalty.UnitTests/Loyalty.UnitTests.csproj" />
+  </Folder>
+</Solution>

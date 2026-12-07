@@ -1,0 +1,26 @@
+LOYALTYAPP — УВЕДОМЛЕНИЯ О СТОРОННИХ КОМПОНЕНТАХ (THIRD-PARTY NOTICES)
+==========================================================================
+
+В состав программы LoyaltyApp и самодостаточной сборки Windows x64 входят
+следующие сторонние библиотеки с открытым исходным кодом:
+
+1. .NET Runtime, WPF (Windows Presentation Foundation),
+   Entity Framework Core, Microsoft.Data.Sqlite, Microsoft.Extensions.*
+   Разработчик: Microsoft Corporation и участники проекта .NET Foundation
+   Лицензия: MIT License (https://github.com/dotnet/runtime/blob/main/LICENSE.TXT)
+
+2. CommunityToolkit.Mvvm (версия 8.4.2)
+   Разработчик: Microsoft Corporation / .NET Foundation
+   Лицензия: MIT License (https://github.com/CommunityToolkit/dotnet/blob/main/License.md)
+
+3. Serilog, Serilog.Extensions.Logging, Serilog.Sinks.File
+   Разработчик: Serilog Contributors
+   Лицензия: Apache License 2.0 (https://github.com/serilog/serilog/blob/dev/LICENSE)
+
+4. SQLite / SQLitePCLRaw (SQLitePCLRaw.bundle_e_sqlite3)
+   Разработчик: Hipp, Wyrick & Company, Inc. / Eric Sink
+   Лицензия: Public Domain (SQLite) / Apache License 2.0 (SQLitePCLRaw)
+
+5. xUnit.net v3 (используется исключительно в проекте модульных тестов Loyalty.UnitTests)
+   Разработчик: .NET Foundation / Brad Wilson
+   Лицензия: Apache License 2.0 (https://github.com/xunit/xunit/blob/main/LICENSE)
