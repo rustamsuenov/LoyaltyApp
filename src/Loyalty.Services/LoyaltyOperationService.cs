@@ -115,6 +115,7 @@ public sealed partial class LoyaltyOperationService(IDbContextFactory<LoyaltyDbC
         {
             if (amount == 0) break;
             decimal spent = Math.Min(lot.Remaining, amount);
+            if (spent <= 0) continue; // Партия могла сгореть в этой же транзакции, ещё до сохранения.
             lot.Remaining -= spent; amount -= spent;
             db.BonusAllocations.Add(new BonusAllocation { Transaction = entry, Lot = lot, Amount = spent });
         }
@@ -127,7 +128,7 @@ public sealed partial class LoyaltyOperationService(IDbContextFactory<LoyaltyDbC
             .OrderBy(x => x.ExpiresAtUtc).ThenBy(x => x.Id).ToListAsync();
         foreach (var lot in lots)
         {
-            decimal expired = lot.Remaining; lot.Remaining = 0; lot.Customer.BonusBalance -= expired;
+            decimal expired = lot.Remaining; if (expired <= 0) continue; lot.Remaining = 0; lot.Customer.BonusBalance -= expired;
             var entry = new LoyaltyTransaction { CustomerId = lot.CustomerId, Timestamp = now, TransactionType = TransactionType.Expiration, Amount = -expired, BalanceAfter = lot.Customer.BonusBalance, Actor = "Система", Comment = $"Истечение срока партии #{lot.Id}; срок {ShopCalendar.Local(lot.ExpiresAtUtc!.Value, lot.UtcOffsetMinutes):dd.MM.yyyy HH:mm}" };
             db.LoyaltyTransactions.Add(entry); db.BonusAllocations.Add(new BonusAllocation { Transaction = entry, Lot = lot, Amount = expired });
         }
